@@ -1,0 +1,39 @@
+# --- Python / Django ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.build/
+.dist/
+
+# Base de datos local
+db.sqlite3
+*.sqlite3
+
+# Entornos
+.env
+.env.*
+.venv/
+venv/
+env/
+
+# Archivos estáticos generados por collectstatic (mantener tus /static/ fuente)
+staticfiles/
+static_root/
+
+# Media subida por usuarios
+media/
+
+# VSCode
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn.lock
+
+# Sistemas
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="py-20">
+  <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-2xl sm:text-3xl font-bold text-white">¡Solicitud registrada!</h2>
+    <p class="mt-2 text-gray-300">Abrí WhatsApp para confirmar el turno con el equipo de {{ BRAND_NAME|default:"Pocha’s" }}.</p>
+    <a href="{{ wa_url }}" target="_blank" rel="noopener" class="mt-6 inline-block rounded-xl bg-sky-600 px-6 py-3 font-semibold text-white hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-400">Abrir WhatsApp</a>
+    <p class="mt-4 text-xs text-gray-500">Si el botón no abre, copiá y pegá este enlace:</p>
+    <p class="mt-1 text-xs break-all text-gray-500">{{ wa_url }}</p>
+  </div>
+</section>
+{% endblock %}
+

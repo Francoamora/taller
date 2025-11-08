@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h1 class="text-2xl sm:text-3xl font-bold text-white">Backoffice · Kanban</h1>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {% for eid, titulo, items in columnas %}
+        <div class="rounded-2xl ring-1 ring-white/10 p-4 bg-black/30">
+          <h2 class="font-semibold text-white">{{ titulo }}</h2>
+          <div class="mt-3 space-y-3">
+            {% for t in items %}
+              <article class="rounded-xl border border-white/10 p-3">
+                <p class="text-sm text-white font-medium">
+                  {{ t.nombre }} — {{ t.vehiculo_patente|default:"(sin patente)" }}
+                </p>
+                <p class="text-xs text-gray-400">
+                  {{ t.vehiculo_marca }} {{ t.vehiculo_modelo }} · {{ t.fecha_pref|default:"sin fecha" }}
+                </p>
+                {% if t.servicios %}
+                  {% if t.servicios.__class__.__name__ in:'list,tuple,set' %}
+                    <p class="text-xs text-gray-400">Servicios: {{ t.servicios|join:", " }}</p>
+                  {% else %}
+                    <p class="text-xs text-gray-400">Servicios: {{ t.servicios }}</p>
+                  {% endif %}
+                {% endif %}
+                {% if t.sintomas %}
+                  <p class="text-xs text-gray-500 line-clamp-3">{{ t.sintomas }}</p>
+                {% endif %}
+              </article>
+            {% empty %}
+              <p class="text-sm text-gray-500">Sin items.</p>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

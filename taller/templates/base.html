@@ -1,0 +1,371 @@
+{% load static %}
+<!doctype html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+  <title>{{ BRAND_NAME|default:"Pocha's" }} — Taller mecánico en Villa Ocampo</title>
+  <meta name="description" content="Alineación 3D, balanceo, frenos, suspensión, cambios de aceite y filtros, inyección electrónica, diagnóstico por computadora y auxilio en ruta. Pedí turno online o por WhatsApp.">
+  <meta name="robots" content="index,follow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b"/>
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}"/>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="{{ BRAND_NAME|default:"Pocha's" }}">
+  <meta property="og:title" content="{{ BRAND_NAME|default:"Pocha's" }} — Taller mecánico en Villa Ocampo">
+  <meta property="og:description" content="Alineación 3D, balanceo, frenos, suspensión, cambios de aceite y filtros, inyección electrónica, diagnóstico por computadora y auxilio en ruta.">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'assets/og.jpg' %}">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ BRAND_NAME|default:"Pocha's" }} — Taller mecánico en Villa Ocampo">
+  <meta name="twitter:description" content="Alineación 3D, balanceo, frenos, suspensión, cambios de aceite y filtros, inyección electrónica, diagnóstico por computadora y auxilio en ruta.">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'assets/og.jpg' %}">
+
+  <!-- Tailwind CDN -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Pequeña optimización para WhatsApp -->
+  <link rel="dns-prefetch" href="//wa.me">
+  <link rel="preconnect" href="https://wa.me" crossorigin>
+
+  <!-- Favicon + CSS propio -->
+  <link rel="icon" href="{% static 'favicon.ico' %}" sizes="any">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- Tokens + utilidades críticas inline -->
+  <style>
+    :root{
+      --brand:#0ea5e9;
+      --brand-dark:#0284c7;
+      --accent:#f59e0b;
+      --accent-hot:#ef4444;
+      --bg:#0b0b0b;
+      --ink:#e5e7eb;
+      --ink-soft:#9ca3af;
+      --border:rgba(255,255,255,.12);
+    }
+
+    html,body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+    }
+
+    /* Textura de fondo tipo taller */
+    body::before{
+      content:'';
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background-image:
+        repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.015) 2px,rgba(255,255,255,.015) 4px),
+        repeating-linear-gradient(90deg,transparent,transparent 2px,rgba(255,255,255,.015) 2px,rgba(255,255,255,.015) 4px);
+      pointer-events:none;
+      z-index:-1;
+      opacity:0.6;
+    }
+
+    /* Glass effect mejorado */
+    .glass{
+      background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.02) 100%);
+      backdrop-filter:saturate(140%) blur(10px);
+      border:1px solid var(--border);
+    }
+
+    /* Line clamp (propiedad estándar + webkit) */
+    .line-clamp-3{
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      -webkit-box-orient:vertical;
+      line-clamp:3;
+      overflow:hidden;
+    }
+
+    /* Forms mejorados */
+    input[type="text"],input[type="tel"],input[type="email"],input[type="date"],input[type="number"],
+    select,textarea{
+      width:100%;
+      background:rgba(255,255,255,.04);
+      color:#e5e7eb;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:.75rem 1rem;
+      outline:none;
+      transition:all .25s cubic-bezier(0.4,0,0.2,1);
+      font-family:'Courier New',monospace;
+    }
+
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--brand);
+      box-shadow:0 0 0 4px rgba(56,189,248,.25),0 0 20px rgba(14,165,233,.4);
+      background:rgba(255,255,255,.08);
+      transform:translateY(-1px);
+    }
+
+    textarea{
+      min-height:140px;
+      resize:vertical;
+      font-family:inherit;
+    }
+
+    .errorlist{
+      margin:.25rem 0 0;
+      padding:0;
+      list-style:none;
+      color:#fca5a5;
+      font-size:.875rem;
+      font-weight:600;
+    }
+
+    .helptext{
+      color:var(--ink-soft);
+      font-size:.8125rem;
+      margin-top:.25rem;
+    }
+
+    /* Wheel animation */
+    @keyframes spinwheel{ to{transform:rotate(360deg)} }
+    .wheel{
+      animation:spinwheel 8s linear infinite;
+      filter:drop-shadow(0 0 8px rgba(14,165,233,.4));
+    }
+
+    /* Logo wrench icon */
+    .wrench-icon{
+      display:inline-block;
+      width:1.75rem;
+      height:1.75rem;
+      position:relative;
+    }
+
+    /* Skip link accesible */
+    .skip-link{
+      position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip-link:focus{
+      left:16px; top:16px; width:auto; height:auto; background:#111; color:#fff;
+      padding:.5rem .75rem; border:1px solid rgba(255,255,255,.2); border-radius:8px; z-index:9999;
+    }
+  </style>
+
+  <!-- JSON-LD: negocio local (AutoRepair) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "{{ BRAND_NAME|default:"Pocha's"|escapejs }}",
+    "url": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}",
+    "telephone": "+{{ WA_NUMBER|default:'5493482315074' }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ ADDRESS_STR|default:'Dr. Garro 1245' }}",
+      "addressLocality": "Villa Ocampo",
+      "addressRegion": "Santa Fe",
+      "addressCountry": "AR"
+    },
+    "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'assets/og.jpg' %}",
+    "priceRange": "$$",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "12:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "12:30" }
+    ]
+  }
+  </script>
+</head>
+<body class="antialiased selection:bg-sky-600/50 selection:text-white">
+  <!-- Skip to content (accesibilidad) -->
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+  <!-- Header Premium -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-md transition-all duration-300" role="banner">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+      <!-- Logo con icono de llave inglesa -->
+      <a href="{% url 'home' %}" class="flex items-center gap-2.5 font-bold tracking-wide text-white group">
+        <div class="wrench-icon relative">
+          <svg viewBox="0 0 24 24" fill="none" class="w-full h-full transform group-hover:rotate-12 transition-transform duration-300" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  fill="none" class="text-sky-500 drop-shadow-[0_0_8px_rgba(14,165,233,0.6)]"/>
+          </svg>
+          <span class="absolute -top-1 -right-1 w-2 h-2 bg-amber-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.8)]" aria-hidden="true"></span>
+        </div>
+
+        <div class="flex flex-col leading-tight">
+          <span class="text-base sm:text-lg font-extrabold bg-gradient-to-r from-sky-400 to-sky-300 bg-clip-text text-transparent">
+            {{ BRAND_NAME|default:"Pocha's" }}
+          </span>
+          <span class="text-[0.625rem] sm:text-xs text-gray-400 font-normal -mt-0.5 tracking-wider uppercase">
+            Taller Mecánico
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Desktop (con activo real) -->
+      {% with curr=request.resolver_match.url_name %}
+      <nav class="hidden md:flex items-center gap-7 text-sm" role="navigation" aria-label="Principal">
+        {% url 'home' as home_url %}
+        {% url 'turnos' as turnos_url %}
+
+        <a href="{{ home_url }}#servicios"
+           class="font-medium transition-colors relative group {% if curr == 'home' %}text-white{% else %}text-gray-300 hover:text-white{% endif %}"
+           {% if curr == 'home' %}aria-current="page"{% endif %}>
+          Servicios
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+
+        <a href="{{ turnos_url }}"
+           class="font-medium transition-colors relative group {% if curr == 'turnos' %}text-white{% else %}text-gray-300 hover:text-white{% endif %}"
+           {% if curr == 'turnos' %}aria-current="page"{% endif %}>
+          Turnos
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+
+        <a href="{{ home_url }}#auxilio"
+           class="font-medium transition-colors relative group {% if curr == 'home' %}text-white{% else %}text-gray-300 hover:text-white{% endif %}">
+          Auxilio
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+
+        <a href="{{ home_url }}#contacto"
+           class="font-medium transition-colors relative group {% if curr == 'home' %}text-white{% else %}text-gray-300 hover:text-white{% endif %}">
+          Contacto
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </nav>
+      {% endwith %}
+
+      <!-- CTA Buttons -->
+      <div class="flex items-center gap-2.5">
+        <a href="{% url 'turnos' %}" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-sky-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50 hover:from-sky-500 hover:to-sky-400 transition-all duration-300 hover:-translate-y-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          Pedir turno
+        </a>
+
+        <a href="https://wa.me/{{ WA_NUMBER|default:'5493482315074' }}" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 rounded-xl border-2 border-white/20 bg-white/5 px-3.5 py-2 text-sm font-bold text-white hover:bg-white/10 hover:border-white/30 transition-all duration-300 hover:-translate-y-0.5"
+           aria-label="WhatsApp">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span class="hidden sm:inline">WhatsApp</span>
+          <span class="sm:hidden">WA</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Barra de progreso inferior (se llena con scroll) -->
+    <div id="header-progress" class="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-sky-500 to-amber-500 transition-all duration-200" style="width: 0%"></div>
+  </header>
+
+  <!-- Content -->
+  <main id="main-content" role="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer Premium -->
+  <footer class="relative py-12 border-t border-white/10 overflow-hidden" role="contentinfo">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-sky-500/50 to-transparent"></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+
+        <!-- Columna 1: Brand -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="wrench-icon">
+              <svg viewBox="0 0 24 24" fill="none" class="w-full h-full" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      fill="none" class="text-sky-500/70"/>
+              </svg>
+            </div>
+            <span class="font-bold text-lg text-white">{{ BRAND_NAME|default:"Pocha's" }}</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Taller mecánico con equipamiento de última generación en Villa Ocampo, Santa Fe.
+          </p>
+        </div>
+
+        <!-- Columna 2: Links rápidos -->
+        <div>
+          <h3 class="font-semibold text-white mb-3 text-sm uppercase tracking-wide">Navegación</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="{% url 'home' %}#servicios" class="text-gray-400 hover:text-sky-400 transition-colors">Servicios</a></li>
+            <li><a href="{% url 'turnos' %}" class="text-gray-400 hover:text-sky-400 transition-colors">Reservar turno</a></li>
+            <li><a href="{% url 'home' %}#auxilio" class="text-gray-400 hover:text-sky-400 transition-colors">Auxilio en ruta</a></li>
+            <li><a href="{% url 'home' %}#contacto" class="text-gray-400 hover:text-sky-400 transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div>
+          <h3 class="font-semibold text-white mb-3 text-sm uppercase tracking-wide">Contacto</h3>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-0.5 text-sky-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>{{ ADDRESS_STR|default:"Dr. Garro 1245, Villa Ocampo, Santa Fe" }}</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-sky-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <a href="https://wa.me/{{ WA_NUMBER|default:'5493482315074' }}" class="hover:text-sky-400 transition-colors">
+                +{{ WA_NUMBER|default:'5493482315074' }}
+              </a>
+            </li>
+            <li class="text-xs pt-2">
+              Lun–Vie 8:00–12:00 y 16:00–19:00<br>
+              Sáb 8:30–12:30
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-6 border-t border-white/10 text-center">
+        <p class="text-xs text-gray-500">
+          © <span id="y"></span> {{ BRAND_NAME|default:"Pocha's" }}. Todos los derechos reservados.
+        </p>
+        <p class="text-xs text-gray-600 mt-1">
+          Desarrollado por <span class="text-sky-500 font-semibold">Franco Mora</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js" defer></script>
+  <script src="{% static 'js/main.js' %}"></script>
+
+  <!-- Script inline para barra de progreso del header -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const progress = document.getElementById('header-progress');
+      if (progress) {
+        const windowHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = (window.scrollY / windowHeight) * 100;
+        progress.style.width = scrolled + '%';
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
