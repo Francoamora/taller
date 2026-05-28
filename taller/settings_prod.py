@@ -3,6 +3,7 @@ import os
 from django.core.exceptions import ImproperlyConfigured
 
 from pochas_site.settings import *  # noqa: F403
+from pochas_site.settings import _env_bool, _env_list  # noqa: F401 — no van con import *
 
 DEBUG = False
 
