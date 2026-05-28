@@ -1,30 +1,36 @@
-# /home/PochasOcampo25/taller/taller/settings_prod.py
-
-from pochas_site.settings import *  # Importa tu settings base correcto
 import os
-from pathlib import Path
 
-# Producción
+from django.core.exceptions import ImproperlyConfigured
+
+from pochas_site.settings import *  # noqa: F403
+
 DEBUG = False
 
-ALLOWED_HOSTS = ["pochasocampo25.pythonanywhere.com"]
-CSRF_TRUSTED_ORIGINS = ["https://pochasocampo25.pythonanywhere.com"]
+_allowed = _env_list('ALLOWED_HOSTS')  # noqa: F405
+if not _allowed:
+    raise ImproperlyConfigured(
+        'ALLOWED_HOSTS es obligatorio en producción (hosts separados por coma).'
+    )
+ALLOWED_HOSTS = _allowed
 
-# Static/Media (PythonAnywhere usa mapeo de estáticos, pero igual definimos ROOTs para collectstatic)
-STATIC_ROOT = BASE_DIR / "staticfiles"   # BASE_DIR viene del settings base importado
-MEDIA_ROOT  = BASE_DIR / "media"
+_csrf = _env_list('CSRF_TRUSTED_ORIGINS')  # noqa: F405
+if _csrf:
+    CSRF_TRUSTED_ORIGINS = _csrf
+else:
+    CSRF_TRUSTED_ORIGINS = [
+        f'https://{host}' for host in ALLOWED_HOSTS if not host.startswith('http')
+    ]
 
-# Whitenoise (opcional si servís estáticos vía PA; no molesta)
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+_secret = os.environ.get('SECRET_KEY', '').strip()
+if not _secret:
+    raise ImproperlyConfigured('SECRET_KEY es obligatorio en producción.')
+SECRET_KEY = _secret
 
-# SECRET_KEY desde variable de entorno (definila en Web > Environment)
-if "SECRET_KEY" in os.environ:
-    SECRET_KEY = os.environ["SECRET_KEY"]
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # noqa: F405
+MEDIA_ROOT = BASE_DIR / 'media'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Si usás HTTP en el plan free, mantené sin forzar redirect a HTTPS
-SECURE_SSL_REDIRECT = False
-SESSION_COOKIE_SECURE = False
-CSRF_COOKIE_SECURE = False
-
-# Cabecera si estás detrás de proxy (no obligatorio en PA)
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = _env_bool('SESSION_COOKIE_SECURE', default=True)  # noqa: F405
+CSRF_COOKIE_SECURE = _env_bool('CSRF_COOKIE_SECURE', default=True)  # noqa: F405
+SECURE_SSL_REDIRECT = _env_bool('SECURE_SSL_REDIRECT', default=False)  # noqa: F405
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
